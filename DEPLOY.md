@@ -17,7 +17,7 @@ On his machine, or on yours once he adds you as a collaborator.
 **Push:**
 
 ```bash
-cd "~/Desktop/Customized Resumes/revanth-site"
+cd "$HOME/Desktop/Customized Resumes/revanth-site"
 git remote add origin https://github.com/<his-username>/revanth-site.git
 git branch -M main
 git push -u origin main
