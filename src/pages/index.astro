@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import settings from '../content/settings.json';
+import home from '../content/home.json';
+
+const metrics = home.metrics.filter((m) => m.visible);
+---
+<Base title={`${settings.name} — ${settings.role}`}>
+  <section class="page hero">
+    <p class="kicker">{settings.role} &nbsp;·&nbsp; {settings.location} &nbsp;·&nbsp; {settings.availability}</p>
+    <h1>{home.headline}</h1>
+    <p class="lede intro">{home.intro}</p>
+
+    <div class="acts">
+      <a class="action" href={`mailto:${settings.email}`}>Get in touch</a>
+      <a class="action ghost" href="/work">See the work</a>
+      {settings.resumeFile && (
+        <a class="action ghost" href={`/${settings.resumeFile}`} download>
+          Resume
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M12 3.5v12" /><path d="M7.5 11.5 12 16l4.5-4.5" /><path d="M4.5 20h15" />
+          </svg>
+        </a>
+      )}
+    </div>
+
+    {metrics.length > 0 && (
+      <div class="strip">
+        {metrics.map((m) => (
+          <div><div class="v">{m.value}</div><div class="k">{m.label}</div></div>
+        ))}
+      </div>
+    )}
+
+    <p class="next">
+      <span>Three things I do, and what each one looks like in practice.</span>
+      <a class="link" href="/work">Work &rarr;</a>
+    </p>
+  </section>
+</Base>

@@ -1,0 +1,128 @@
+---
+/* Drawn in code, not screenshots. Each one depicts the shape of the actual work.
+   Nothing here is real data, so nothing claims to be. */
+interface Props { kind: 'variance' | 'calendar' | 'consolidate' | 'none' }
+const { kind } = Astro.props;
+
+const caption: Record<string, string> = {
+  variance: 'A line that does not reconcile, traced to source',
+  calendar: 'A filing cycle, with the evidence trail',
+  consolidate: 'Many source systems, one recurring report',
+};
+
+const rows = [
+  { label: 'Invoice 1041', a: '18,400', b: '18,400' },
+  { label: 'Invoice 1042', a: '9,250', b: '9,250' },
+  { label: 'Payroll run 06', a: '31,880', b: '30,140', bad: true },
+  { label: 'Invoice 1043', a: '4,600', b: '4,600' },
+];
+---
+{kind !== 'none' && (
+  <figure class="panel">
+    {kind === 'variance' && (
+      <svg viewBox="0 0 320 196" role="img" aria-label="A reconciliation table where one payroll line differs between systems, traced to its source and resolved.">
+        <g font-family="ui-monospace, Menlo, monospace" font-size="8.5">
+          <text x="0" y="9" fill="var(--ink-3)" letter-spacing="1">SOURCE</text>
+          <text x="150" y="9" fill="var(--ink-3)" letter-spacing="1">LEDGER</text>
+          <text x="232" y="9" fill="var(--ink-3)" letter-spacing="1">DELTA</text>
+          <line x1="0" y1="15" x2="320" y2="15" stroke="var(--rule)" />
+          {rows.map((r, i) => {
+            const y = 32 + i * 22;
+            return (
+              <g>
+                <text x="0" y={y} fill={r.bad ? 'var(--variance)' : 'var(--ink-2)'}>{r.label}</text>
+                <text x="150" y={y} fill="var(--ink-2)">{r.a}</text>
+                <text x="232" y={y} fill={r.bad ? 'var(--variance)' : 'var(--ink-3)'}>
+                  {r.bad ? '-1,740' : '0'}
+                </text>
+                {r.bad && <rect x="-4" y={y - 10} width="328" height="15" fill="var(--variance)" opacity=".08" />}
+                <line x1="0" y1={y + 7} x2="320" y2={y + 7} stroke="var(--rule-2)" />
+              </g>
+            );
+          })}
+          <path d="M296 80 C 312 80, 312 112, 268 112" fill="none" stroke="var(--variance)" stroke-width="1.1" />
+          <path d="M274 108 L 266 112 L 274 116" fill="none" stroke="var(--variance)" stroke-width="1.1" />
+          <text x="0" y="128" fill="var(--ink-3)">TRACED TO</text>
+          <text x="66" y="128" fill="var(--ink-2)">payroll export, cycle 06</text>
+          <text x="0" y="148" fill="var(--ink-3)">CAUSE</text>
+          <text x="66" y="148" fill="var(--ink-2)">two mid-cycle joiners excluded</text>
+          <line x1="0" y1="160" x2="320" y2="160" stroke="var(--rule)" />
+          <circle cx="4" cy="177" r="3.4" fill="none" stroke="var(--resolved)" stroke-width="1.2" />
+          <path d="M2.2 177 L3.6 178.6 L6 175.4" fill="none" stroke="var(--resolved)" stroke-width="1.2" />
+          <text x="14" y="180" fill="var(--resolved)">RESOLVED AT SOURCE, NOT IN THE REPORT</text>
+        </g>
+      </svg>
+    )}
+
+    {kind === 'calendar' && (
+      <svg viewBox="0 0 320 196" role="img" aria-label="A twelve month filing cycle with quarterly checkpoints, an annual filing, and an audit trail beneath it.">
+        <g font-family="ui-monospace, Menlo, monospace" font-size="8.5">
+          <text x="0" y="9" fill="var(--ink-3)" letter-spacing="1">FILING CYCLE</text>
+          <line x1="0" y1="15" x2="320" y2="15" stroke="var(--rule)" />
+          {Array.from({ length: 12 }).map((_, i) => {
+            const x = i * 26.6;
+            const q = (i + 1) % 3 === 0;
+            return (
+              <g>
+                <rect x={x} y="28" width="21" height="34" fill="none" stroke={q ? 'var(--ink-2)' : 'var(--rule)'} />
+                {q && <rect x={x + 4} y="48" width="13" height="10" fill="var(--ink-2)" opacity=".5" />}
+                <text x={x + 5} y="74" fill="var(--ink-3)">{String(i + 1).padStart(2, '0')}</text>
+              </g>
+            );
+          })}
+          <text x="0" y="98" fill="var(--ink-3)">QUARTERLY</text>
+          <text x="80" y="98" fill="var(--ink-2)">reconciled, variances closed</text>
+          <text x="0" y="116" fill="var(--ink-3)">ANNUAL</text>
+          <text x="80" y="116" fill="var(--ink-2)">ACA filing, evidence attached</text>
+          <line x1="0" y1="130" x2="320" y2="130" stroke="var(--rule)" />
+          <text x="0" y="147" fill="var(--ink-3)" letter-spacing="1">AUDIT TRAIL</text>
+          {['figure', 'workbook', 'source export', 'system'].map((s, i) => (
+            <g>
+              <text x={i * 82} y="166" fill="var(--ink-2)">{s}</text>
+              {i < 3 && <path d={`M${i * 82 + 58} 163 L${i * 82 + 74} 163`} stroke="var(--rule)" />}
+              {i < 3 && <path d={`M${i * 82 + 70} 160.5 L${i * 82 + 74} 163 L${i * 82 + 70} 165.5`} fill="none" stroke="var(--rule)" />}
+            </g>
+          ))}
+          <circle cx="4" cy="184" r="3.4" fill="none" stroke="var(--resolved)" stroke-width="1.2" />
+          <path d="M2.2 184 L3.6 185.6 L6 182.4" fill="none" stroke="var(--resolved)" stroke-width="1.2" />
+          <text x="14" y="187" fill="var(--resolved)">EVERY FIGURE WALKS BACK TO A SYSTEM</text>
+        </g>
+      </svg>
+    )}
+
+    {kind === 'consolidate' && (
+      <svg viewBox="0 0 320 196" role="img" aria-label="Four source systems consolidated through a reporting workflow into one recurring report.">
+        <g font-family="ui-monospace, Menlo, monospace" font-size="8.5">
+          <text x="0" y="9" fill="var(--ink-3)" letter-spacing="1">SOURCES</text>
+          <text x="232" y="9" fill="var(--ink-3)" letter-spacing="1">OUTPUT</text>
+          <line x1="0" y1="15" x2="320" y2="15" stroke="var(--rule)" />
+          {['Billing export', 'Payroll run', 'Benefits roster', 'Manual adjustments'].map((s, i) => {
+            const y = 34 + i * 30;
+            return (
+              <g>
+                <rect x="0" y={y - 11} width="104" height="19" fill="none" stroke="var(--rule)" />
+                <text x="7" y={y + 2} fill="var(--ink-2)">{s}</text>
+                <path d={`M104 ${y - 1.5} C 130 ${y - 1.5}, 132 79, 152 79`} fill="none" stroke="var(--rule)" />
+              </g>
+            );
+          })}
+          <rect x="152" y="62" width="64" height="34" fill="none" stroke="var(--ink-2)" />
+          <text x="160" y="76" fill="var(--ink-2)">WORKFLOW</text>
+          <text x="160" y="88" fill="var(--ink-3)">validate</text>
+          <path d="M216 79 L 244 79" stroke="var(--ink-2)" />
+          <path d="M239 76 L 244 79 L 239 82" fill="none" stroke="var(--ink-2)" />
+          <rect x="246" y="62" width="74" height="34" fill="none" stroke="var(--ink)" />
+          <text x="253" y="76" fill="var(--ink)">ONE REPORT</text>
+          <text x="253" y="88" fill="var(--ink-3)">weekly</text>
+          <line x1="0" y1="152" x2="320" y2="152" stroke="var(--rule)" />
+          <text x="0" y="169" fill="var(--ink-3)">BEFORE</text>
+          <text x="58" y="169" fill="var(--ink-2)">rebuilt by hand, every cycle</text>
+          <text x="0" y="186" fill="var(--ink-3)">AFTER</text>
+          <text x="58" y="186" fill="var(--resolved)">~40% less preparation, no re-keying</text>
+        </g>
+      </svg>
+    )}
+
+    <figcaption>{caption[kind]}</figcaption>
+  </figure>
+)}

@@ -1,0 +1,136 @@
+---
+import '../styles/app.css';
+import settings from '../content/settings.json';
+
+interface Props { title: string; description?: string }
+const { title, description = 'Data Analyst. Invoice, payroll and B2B billing reconciliation, US benefits compliance reporting, and reporting automation.' } = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/resume', label: 'Resume' },
+];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline>
+    // Applied before paint so the page never flashes the wrong theme.
+    (() => {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page">
+      <a class="mark" href="/">{settings.name}</a>
+
+      <nav class="nav">
+        {nav.map((n) => (
+          <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>
+        ))}
+      </nav>
+
+      <span class="contacts">
+        <a href={`mailto:${settings.email}`} title={settings.email}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2" /><path d="M3 6l9 7 9-7" />
+          </svg>
+        </a>
+        <a href={settings.linkedin} title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.9 21h4.2V10H2.9v11zM9.6 10h4v1.5c.6-1 1.9-1.8 3.6-1.8 3 0 4.3 1.9 4.3 5.1V21h-4.2v-5.5c0-1.5-.5-2.5-1.9-2.5-1 0-1.6.7-1.9 1.4-.1.2-.1.6-.1.9V21H9.6V10z" />
+          </svg>
+        </a>
+        <a href={settings.github} title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.86l-.01 2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2z" />
+          </svg>
+        </a>
+      </span>
+
+      <div class="themeswitch" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-set="light" aria-label="Light" title="Light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" /><path d="M12 1.6v2.6M12 19.8v2.6M4.2 12H1.6M22.4 12h-2.6M5.6 5.6 3.8 3.8M20.2 20.2l-1.8-1.8M18.4 5.6l1.8-1.8M3.8 20.2l1.8-1.8" />
+          </svg>
+        </button>
+        <button type="button" data-theme-set="system" aria-label="System" title="Match system">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2.5" y="4" width="19" height="13" rx="1.8" /><path d="M8.5 20.5h7" />
+          </svg>
+        </button>
+        <button type="button" data-theme-set="dark" aria-label="Dark" title="Dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9z" />
+          </svg>
+        </button>
+      </div>
+
+      {settings.showLocalTime && <span class="clock" id="clock" aria-hidden="true"></span>}
+    </div>
+  </header>
+
+  <div class="contactbar">
+    <div class="page">
+      <a class="link" href={`mailto:${settings.email}`}>Email</a>
+      <a class="link" href={settings.linkedin}>LinkedIn</a>
+      <a class="link" href={settings.github}>GitHub</a>
+      {settings.resumeFile && <a class="link" href={`/${settings.resumeFile}`}>Resume</a>}
+    </div>
+  </div>
+
+  <main><slot /></main>
+
+  <footer class="foot">
+    <div class="page">
+      <span>{settings.location} &nbsp;·&nbsp; {year}</span>
+      <span>
+        <a class="link" href={`mailto:${settings.email}`}>{settings.email}</a> &nbsp;·&nbsp;
+        <a class="link" href={settings.linkedin}>LinkedIn</a> &nbsp;·&nbsp;
+        <a class="link" href={settings.github}>GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <script is:inline>
+    // Theme: light / dark / system. "system" removes the override and follows the OS.
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll('[data-theme-set]');
+    const current = () => localStorage.getItem('theme') || 'system';
+    const paint = () => {
+      const c = current();
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === c)));
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const next = b.dataset.themeSet;
+      if (next === 'system') { localStorage.removeItem('theme'); root.removeAttribute('data-theme'); }
+      else { localStorage.setItem('theme', next); root.setAttribute('data-theme', next); }
+      paint();
+    }));
+    paint();
+
+    const clock = document.getElementById('clock');
+    if (clock) {
+      const tick = () => {
+        clock.textContent = new Intl.DateTimeFormat('en-GB', {
+          hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata',
+        }).format(new Date()) + ' IST';
+      };
+      tick();
+      setInterval(tick, 20000);
+    }
+  </script>
+</body>
+</html>

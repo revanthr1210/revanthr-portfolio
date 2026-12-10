@@ -1,0 +1,15 @@
+{
+  "role": "Data Science with AI Apprentice",
+  "org": "BDreamz Global Solutions",
+  "place": "Bengaluru",
+  "from": "Apr 2025",
+  "to": "Nov 2025",
+  "order": 2,
+  "visible": true,
+  "kind": "apprenticeship",
+  "points": [
+    "Applied Python, SQL and statistics to real-world datasets across guided projects and an end-to-end capstone.",
+    "Performed exploratory data analysis, feature engineering and data cleansing, then built and evaluated machine learning models for regression and classification tasks.",
+    "Built interactive Power BI and Python dashboards translating raw data into business-ready insights and KPI reporting."
+  ]
+}

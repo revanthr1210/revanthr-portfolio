@@ -1,0 +1,2 @@
+{ "group": "Languages and databases", "order": 1, "visible": true,
+  "items": [{"name":"SQL","core":true},{"name":"MySQL","core":false},{"name":"Python","core":true},{"name":"Pandas","core":false},{"name":"NumPy","core":false},{"name":"scikit-learn","core":false},{"name":"Query optimization","core":false}] }

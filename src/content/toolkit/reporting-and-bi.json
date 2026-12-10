@@ -1,0 +1,2 @@
+{ "group": "Reporting and BI", "order": 2, "visible": true,
+  "items": [{"name":"Advanced Excel","core":true},{"name":"Pivot tables","core":false},{"name":"VLOOKUP / XLOOKUP","core":false},{"name":"Power BI","core":false},{"name":"Tableau","core":false},{"name":"HTML dashboards","core":false},{"name":"KPI reporting","core":false}] }

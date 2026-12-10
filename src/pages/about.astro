@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import about from '../content/about.json';
+import settings from '../content/settings.json';
+---
+<Base title="About — Revanth Ravichandran">
+  <section class="page phead">
+    <p class="ix">02 / About</p>
+    <h1 class="ptitle">{about.heading}</h1>
+  </section>
+
+  <section class="page about">
+    {about.photo
+      ? <img src={about.photo} alt={settings.name} />
+      : <div></div>}
+    <div class="para">
+      {about.paragraphs.map((p) => <p>{p}</p>)}
+      <p>
+        <a class="link" href={`mailto:${settings.email}`}>{settings.email}</a>
+      </p>
+    </div>
+  </section>
+</Base>

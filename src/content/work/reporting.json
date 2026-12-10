@@ -1,0 +1,12 @@
+{
+  "title": "Reporting and automation",
+  "order": 3,
+  "visible": true,
+  "panel": "consolidate",
+  "summary": "Advanced Excel models and recurring reporting workflows that consolidate multiple source systems, plus HTML and web-based dashboards that put reporting in front of stakeholders without a spreadsheet in the way.",
+  "points": [
+    "Cut manual report preparation by roughly 40% and removed manual data-entry errors.",
+    "Partner with finance, operations and leadership to close reporting gaps."
+  ],
+  "tags": ["Advanced Excel", "Python", "HTML dashboards"]
+}

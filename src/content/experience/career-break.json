@@ -1,0 +1,14 @@
+{
+  "role": "Career break",
+  "org": "Exam preparation, then the pivot into data",
+  "place": "India",
+  "from": "Nov 2023",
+  "to": "Apr 2025",
+  "order": 3,
+  "visible": true,
+  "kind": "break",
+  "points": [
+    "Nov 2023 to Sep 2024: prepared full-time for Indian banking (IBPS, SBI) and railway (RRB) competitive examinations.",
+    "Oct 2024 to Apr 2025: pivoted to data and completed the Data Science Masters Program at Besant Technologies, covering Python, SQL, statistics, machine learning and business intelligence."
+  ]
+}

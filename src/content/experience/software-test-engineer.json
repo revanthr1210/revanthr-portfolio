@@ -1,0 +1,15 @@
+{
+  "role": "Software Test Engineer",
+  "org": "Cisco",
+  "place": "Bengaluru",
+  "from": "Nov 2022",
+  "to": "Nov 2023",
+  "order": 4,
+  "visible": true,
+  "kind": "apprenticeship",
+  "points": [
+    "Developed Python automation scripts that expanded test coverage and reduced manual testing effort by ~50%.",
+    "Automated UI and API testing using Selenium and PyATS, improving execution speed and consistency across regression cycles.",
+    "Designed and documented functional test cases covering application workflows, user interfaces and feature validation."
+  ]
+}

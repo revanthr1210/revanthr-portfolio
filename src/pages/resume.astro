@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import settings from '../content/settings.json';
+import { getCollection } from 'astro:content';
+
+const byOrder = (a, b) => a.data.order - b.data.order;
+const visible = (e) => e.data.visible;
+const experience = (await getCollection('experience')).filter(visible).sort(byOrder);
+const toolkit = (await getCollection('toolkit')).filter(visible).sort(byOrder);
+const credentials = (await getCollection('credentials')).filter(visible).sort(byOrder);
+---
+<Base title="Resume — Revanth Ravichandran">
+  <section class="page phead">
+    <p class="ix">03 / Resume</p>
+    <h1 class="ptitle">The record</h1>
+    <p class="lede">Two years across enterprise reporting, reconciliation and US benefits
+    compliance, with a career break in the middle that is on the record rather than hidden.</p>
+    {settings.resumeFile && (
+      <p style="margin-top:22px"><a class="action ghost" href={`/${settings.resumeFile}`}>Download PDF</a></p>
+    )}
+  </section>
+
+  <section class="page">
+    <p class="sechead">Experience</p>
+    {experience.map((e) => (
+      <article class={`entry ${e.data.kind === 'break' ? 'break' : ''}`}>
+        <div class="top">
+          <div>
+            <h3>{e.data.role}</h3>
+            <div class="org">{e.data.org}{e.data.place && ` · ${e.data.place}`}{e.data.kind === 'apprenticeship' && ' · apprenticeship'}</div>
+          </div>
+          <span class="when">{e.data.from} — {e.data.to}</span>
+        </div>
+        <ul>{e.data.points.map((p) => <li>{p}</li>)}</ul>
+      </article>
+    ))}
+
+    <p class="sechead">Toolkit</p>
+    {toolkit.map((t) => (
+      <div class="kit">
+        <h3>{t.data.group}</h3>
+        <div class="list">
+          {t.data.items.map((i) => <span class={i.core ? 'core' : ''}>{i.name}</span>)}
+        </div>
+      </div>
+    ))}
+
+    <p class="sechead">Certifications and education</p>
+    {credentials.map((c) => (
+      <div class="cred">
+        <span><strong>{c.data.title}</strong> <span class="who">— {c.data.issuer}</span></span>
+        <span class="when">{c.data.when}</span>
+      </div>
+    ))}
+
+    <p class="next" style="margin-top:34px">
+      <span>{settings.availability}.</span>
+      <a class="link" href={`mailto:${settings.email}`}>Get in touch &rarr;</a>
+    </p>
+  </section>
+</Base>

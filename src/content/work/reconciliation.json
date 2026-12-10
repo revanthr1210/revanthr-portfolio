@@ -1,0 +1,12 @@
+{
+  "title": "Reconciliation",
+  "order": 1,
+  "visible": true,
+  "panel": "variance",
+  "summary": "Monthly and annual reconciliation across invoice, payroll and B2B billing data. When a figure is wrong I trace it to the source system with the US benefits and operations teams, because a patched report is a problem that returns.",
+  "points": [
+    "Raised billing accuracy to 99%+ by root-causing discrepancies rather than correcting the output.",
+    "Investigate and resolve recurring discrepancies across enterprise billing and payroll systems, cutting rework on critical finance deliverables."
+  ],
+  "tags": ["Advanced Excel", "SQL", "Root cause analysis"]
+}

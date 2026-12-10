@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Panel from '../components/Panel.astro';
+import { getCollection } from 'astro:content';
+
+const items = (await getCollection('work'))
+  .filter((e) => e.data.visible)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Work — Revanth Ravichandran">
+  <section class="page phead">
+    <p class="ix">01 / Work</p>
+    <h1 class="ptitle">What the work actually is</h1>
+    <p class="lede">Reconciliation, compliance reporting, and the automation that keeps
+    both from being rebuilt by hand every cycle. The diagrams are drawn, not screenshots,
+    and carry no real figures.</p>
+  </section>
+
+  <section class="page">
+    {items.map((it) => (
+      <article class="item">
+        <div>
+          <h2>{it.data.title}</h2>
+          <p class="summary">{it.data.summary}</p>
+          {it.data.points.length > 0 && (
+            <ul>{it.data.points.map((p) => <li>{p}</li>)}</ul>
+          )}
+          {it.data.tags.length > 0 && (
+            <div class="tags">{it.data.tags.map((t) => <span>{t}</span>)}</div>
+          )}
+        </div>
+        <Panel kind={it.data.panel} />
+      </article>
+    ))}
+    <p class="next">
+      <span>The record behind it.</span>
+      <a class="link" href="/resume">Resume &rarr;</a>
+    </p>
+  </section>
+</Base>

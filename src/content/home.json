@@ -1,0 +1,21 @@
+{
+  "headline": "I find out why the numbers don't match.",
+  "intro": "Then I fix the cause rather than the output, so it doesn't come back next month. Two years across enterprise reporting, invoice and payroll reconciliation, and US benefits regulatory compliance.",
+  "metrics": [
+    {
+      "value": "73%",
+      "label": "billing accuracy after reconciliation",
+      "visible": true
+    },
+    {
+      "value": "~40%",
+      "label": "less manual report preparation",
+      "visible": true
+    },
+    {
+      "value": "~50%",
+      "label": "less manual testing effort at Cisco",
+      "visible": true
+    }
+  ]
+}

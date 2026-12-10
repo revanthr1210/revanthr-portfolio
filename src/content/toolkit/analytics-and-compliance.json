@@ -1,0 +1,2 @@
+{ "group": "Analytics and compliance", "order": 3, "visible": true,
+  "items": [{"name":"Bill reconciliation","core":true},{"name":"Root cause analysis","core":false},{"name":"ACA reporting","core":true},{"name":"Annual audits","core":false},{"name":"Data validation","core":false},{"name":"Data cleansing","core":false},{"name":"ETL","core":false}] }

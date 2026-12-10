@@ -1,0 +1,12 @@
+{
+  "title": "Compliance reporting",
+  "order": 2,
+  "visible": true,
+  "panel": "calendar",
+  "summary": "ACA reporting, audit preparation and compliance documentation. Work where being late or wrong is a regulatory problem, not a reporting problem, so a submission has to hold up under review.",
+  "points": [
+    "Safeguard regulatory data integrity across filing cycles and ensure on-time submissions.",
+    "Prepare audit documentation that traces each figure back to its source."
+  ],
+  "tags": ["ACA reporting", "Annual audits", "Data validation"]
+}
