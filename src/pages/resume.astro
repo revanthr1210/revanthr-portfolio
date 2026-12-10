@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import settings from '../content/settings.json';
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
-const byOrder = (a, b) => a.data.order - b.data.order;
-const visible = (e) => e.data.visible;
+type Ordered = CollectionEntry<'experience' | 'toolkit' | 'credentials'>;
+const byOrder = (a: Ordered, b: Ordered) => a.data.order - b.data.order;
+const visible = (e: Ordered) => e.data.visible;
 const experience = (await getCollection('experience')).filter(visible).sort(byOrder);
 const toolkit = (await getCollection('toolkit')).filter(visible).sort(byOrder);
 const credentials = (await getCollection('credentials')).filter(visible).sort(byOrder);
