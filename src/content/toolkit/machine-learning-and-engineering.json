@@ -1,2 +1,47 @@
-{ "group": "Machine learning and engineering", "order": 4, "visible": true,
-  "items": [{"name":"Exploratory data analysis","core":false},{"name":"Feature engineering","core":false},{"name":"Regression and classification","core":false},{"name":"Statistics","core":false},{"name":"Git","core":false},{"name":"Jira","core":false},{"name":"Selenium","core":false},{"name":"PyATS","core":false}] }
+{
+  "group": "Machine learning and engineering",
+  "order": 4,
+  "visible": true,
+  "items": [
+    {
+      "name": "Exploratory data analysis",
+      "core": false
+    },
+    {
+      "name": "Regression and classification",
+      "core": false
+    },
+    {
+      "name": "Statistics",
+      "core": false
+    },
+    {
+      "name": "Git",
+      "core": false
+    },
+    {
+      "name": "Jira",
+      "core": false
+    },
+    {
+      "name": "Selenium",
+      "core": false
+    },
+    {
+      "name": "PyATS",
+      "core": false
+    },
+    {
+      "name": "Context-rich Prompting",
+      "core": false
+    },
+    {
+      "name": "Workflow orchestration",
+      "core": false
+    },
+    {
+      "name": "Stakeholder translation",
+      "core": false
+    }
+  ]
+}

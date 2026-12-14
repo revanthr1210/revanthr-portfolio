@@ -5,10 +5,10 @@ import { config, fields, singleton, collection } from '@keystatic/core';
  * Deployed: /keystatic, sign in with GitHub, edits commit to the repo.
  *
  * To switch from local to GitHub mode, change `storage` to:
- *   storage: { kind: 'github', repo: 'revanth-ravichandran/revanth-site' }
+ *   storage: { kind: 'github', repo: 'revanthr1210/revanthr-portfolio' }
  */
 export default config({
-  storage: { kind: 'local' },
+  storage: { kind: 'github', repo: 'revanthr1210/revanthr-portfolio' },
 
   ui: {
     brand: { name: 'Revanth' },

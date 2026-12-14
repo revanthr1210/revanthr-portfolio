@@ -1,2 +1,35 @@
-{ "group": "Analytics and compliance", "order": 3, "visible": true,
-  "items": [{"name":"Bill reconciliation","core":true},{"name":"Root cause analysis","core":false},{"name":"ACA reporting","core":true},{"name":"Annual audits","core":false},{"name":"Data validation","core":false},{"name":"Data cleansing","core":false},{"name":"ETL","core":false}] }
+{
+  "group": "Analytics and compliance",
+  "order": 3,
+  "visible": true,
+  "items": [
+    {
+      "name": "Bill reconciliation",
+      "core": true
+    },
+    {
+      "name": "Root cause analysis",
+      "core": false
+    },
+    {
+      "name": "ACA reporting",
+      "core": true
+    },
+    {
+      "name": "Annual audits",
+      "core": true
+    },
+    {
+      "name": "Data validation",
+      "core": true
+    },
+    {
+      "name": "Data cleansing",
+      "core": true
+    },
+    {
+      "name": "ETL",
+      "core": true
+    }
+  ]
+}
